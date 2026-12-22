@@ -1,22 +1,22 @@
 # BridgeForTic
 
-BridgeForTic connects Gadgetbridge on an Android phone to a Wear OS watch over Bluetooth Low Energy (BLE), relaying notifications and phone call events. The DieselBridge fork was tested on a **TicWatch Pro 3 Ultra GPS with Wear OS 3** and a OnePlus 7T, and may also work on other Wear OS watches with BLE peripheral support and Android 9 (API 28) or later.
+BridgeForTic connects Gadgetbridge on an Android phone to a Wear OS watch over Bluetooth Low Energy (BLE) and forwards notifications and call events. This DieselBridge fork was tested on a **TicWatch Pro 3 Ultra GPS with Wear OS 3** paired with a OnePlus 7T. Other Wear OS watches may work if they support the BLE peripheral role and run Android 9 (API 28) or later.
 
 ## Features
 
 - **Notifications** — See SMS, chat, email and other app notifications as Wear OS cards and in the watch app. Scroll with the crown, dismiss a notification or clear all. Reply by voice, keyboard or a preset reply when the source app supports replies.
-- **Phone calls** — See the caller's name or number for incoming calls. Answer, decline or ignore from the watch, or end an active call. The bridge relays call controls while the phone handles the audio. The code also supports showing outgoing calls started on the phone and optional missed-call alerts from Gadgetbridge.
+- **Phone calls** — See the caller's name or number, answer or decline an incoming call, silence the alert with **Ignore**, or end an active call. The phone handles the call audio. The watch app also supports displaying outgoing calls placed on the phone and showing optional missed-call alerts from Gadgetbridge.
 - **Music** — View the current track and control the phone's playback, track selection and volume.
 - **Find either device** — Ring the phone from the watch, or use **Find device** in Gadgetbridge to make the watch ring and vibrate.
-- **Watch status and Tiles** — See battery level and charging status. The watch also reports its version to Gadgetbridge. Add the notifications or music Tile from the watch face.
+- **Watch status and tiles** — See the watch’s battery level and charging status. The watch also reports the bridge version to Gadgetbridge. Add the notifications or music tile from the watch face.
 
-Tests on the TicWatch confirmed notification delivery, display wake from monochrome standby, accented text and emoji, the incoming call screen, and Find phone. Outgoing calls, reply and dismissal actions, music controls, Find device, and Tiles are implemented and still need testing on this setup.
+TicWatch tests with development builds confirmed notification delivery, wake from monochrome standby, accented text and emoji, the incoming call screen, and Find phone. Outgoing calls, reply and dismissal actions, music controls, Find device, and tiles still need testing on this setup.
 
-The phone and watch communicate directly over BLE, using Gadgetbridge's Bangle.js protocol. No noticeable extra battery drain was reported on either device in normal use. The effect on battery life has yet to be measured in a controlled test.
+The phone and watch communicate directly over BLE using Gadgetbridge's Bangle.js protocol. No noticeable extra battery drain was reported on either device in normal use. Battery impact has yet to be measured in a controlled test.
 
 ## Requirements
 
-| Component | Development reference and download |
+| Component | Requirements and tested versions |
 | --- | --- |
 | Android phone | [Gadgetbridge 2026.11.1](https://f-droid.org/en/packages/nodomain.freeyourgadget.gadgetbridge/) (build 257). Install the standard app from F-Droid. |
 | Wear OS watch | Get the latest fork APK from [BridgeForTic Releases](https://github.com/endfw/BridgeForTic/releases) when available. |
@@ -28,7 +28,7 @@ The phone and watch communicate directly over BLE, using Gadgetbridge's Bangle.j
 ### 1. Install Gadgetbridge on the phone
 
 1. Open [F-Droid](https://f-droid.org/en/packages/nodomain.freeyourgadget.gadgetbridge/) on the phone and install **Gadgetbridge**. If using the F-Droid app, search for Gadgetbridge there.
-2. Open Gadgetbridge and allow (at least) **Nearby devices** and **Notification access** in Android settings. For background reconnects, set Gadgetbridge's battery usage to **Unrestricted** and allow automatic startup if your Android build offers that option. If background BLE scanning needs Location on your phone, select **Allow all the time** where available. [Gadgetbridge permissions](https://gadgetbridge.org/basics/topics/permissions/)
+2. Open Gadgetbridge. In Android settings, grant **Nearby devices** and **Notification access**. For background reconnection, set Gadgetbridge's battery usage to **Unrestricted** and allow automatic startup if your Android build offers it. If your phone requires Location for background BLE scanning, select **Allow all the time** where available. [Gadgetbridge permissions](https://gadgetbridge.org/basics/topics/permissions/)
 
 ### 2. Gadgetbridge setup
 
@@ -50,11 +50,11 @@ These are the settings reviewed for **Gadgetbridge 2026.11.1** and the TicWatch.
 | Settings → Notifications | **Cache while out of range** | On to queue up to 10 eligible notifications per device while reconnecting. Live call alerts require an active connection. |
 | Settings → Notifications | **Message privacy mode** | **Display all content** if you want the full message on the watch. |
 | Settings → Notifications | **Phone Calls** and **Call notification delay** | **Always** and **0 s**. |
-| Settings → Notifications | **Call privacy mode** | **Display name and number** if you want caller ID. |
+| Settings → Notifications | **Call privacy mode** | **Display name and number** to let Gadgetbridge send both. The watch shows the name when available and uses the number otherwise. |
 | Settings → Notifications | **Enable VoIP app calls** | On if you want app calls forwarded. Test each calling app separately. |
 | Settings → Deprecated functionalities | **Deprecated SMS receiver** | Off. Make sure notifications from your SMS app are enabled in Android. |
 
-- In **Notifications → Applications list**, set **Default action** to **Send** if apps should forward by default. Check that SMS, chat and mail apps are set to **Always** or **Default (Send)**. Review **Overrides** for settings that differ from the global settings. Use **Do not filter** in **All apps** and the individual app if you want all its notifications. Enable **Forward local-only notifications** for apps whose important notifications use that flag. [Gadgetbridge notification settings](https://gadgetbridge.org/basics/features/notifications/)
+- In **Notifications → Applications list**, set **Default action** to **Send** to forward app notifications by default. Check that SMS, chat and mail apps are set to **Always** or **Default (Send)**. Check **Overrides** for exceptions to the global settings. To forward every notification from a specific app, select **Do not filter** in both **All apps** and that app's settings. Enable **Forward local-only notifications** for apps whose important notifications use that flag. [Gadgetbridge notification settings](https://gadgetbridge.org/basics/features/notifications/)
 - For calls, open **Settings → General settings → Show permission status**. Check **Read phone state** and **Read call log** for regular calls, **Contacts** for caller names and **Answer phone calls** for call controls.
 - Keep Gadgetbridge's **Connection Status** notification visible while testing reconnects. If you manually disconnected the watch in Gadgetbridge, connect it once from its device card.
 
@@ -68,7 +68,7 @@ On the watch's Gadgetbridge card, tap the gear icon and check the per-device set
 | Connection | **Request low power** | Off on the tested TicWatch setup. |
 | Connection | **Allow high MTU** | On (default). |
 | Notifications | **Send notifications** | On |
-| Notifications | **Notify for missed call** | On if you want a separate missed-call notification. This relies on the watch receiving the start and end of the incoming call. |
+| Notifications | **Notify for missed call** | On for a separate missed-call notification. Keep the watch connected during the call. |
 
 Keep the Android companion-device association. If Gadgetbridge asks you to pair an already connected watch as a companion, use **Debug → Companion device → Pair current device as companion**. [Companion device pairing](https://gadgetbridge.org/basics/pairing/companion-device/)
 
@@ -80,8 +80,8 @@ Keep the Android companion-device association. If Gadgetbridge asks you to pair 
 
 ### 4. Install the watch APK over Wi-Fi
 
-1. Download the watch APK from **Releases** if one is published, or build the checked-out source with JDK 21 and Android SDK 36. On Windows, run `gradlew.bat :watch:assembleDebug` from the repository folder to create `watch/build/outputs/apk/debug/watch-debug.apk`. Put the APK into the `platform-tools` folder and note its filename. [Build instructions](docs/dev-environment.md)
-2. Connect the computer and watch to the same Wi-Fi network. On the watch, open **Settings → System → About** and tap **Build number** seven times to enable developer options.
+1. Download the watch APK from **Releases** when available. To build it yourself, install JDK 21 and Android SDK 36, then run `gradlew.bat :watch:assembleDebug` from the repository folder on Windows. The build creates `watch/build/outputs/apk/debug/watch-debug.apk`. Copy the APK to your `platform-tools` folder. [Build instructions](docs/dev-environment.md)
+2. Connect the computer and watch to the same Wi-Fi network. On the watch, open **Settings → System → About**, find **Build number**, and tap it seven times to enable developer options.
 3. In **Developer options**, turn on **ADB debugging** and **Wireless debugging**. Open **Pair new device** and note the IP address, pairing port and six-digit code.
 4. Run `adb pair WATCH_IP:PAIRING_PORT`, replacing the placeholders with the values on the watch. Enter the code when prompted.
 5. Return to the main **Wireless debugging** screen and use the connection port shown there. Run `adb connect WATCH_IP:CONNECTION_PORT`, then `adb devices`. Continue when the watch is listed as `device`. The pairing and connection ports are usually different. [Wear OS Wi-Fi debugging guide](https://developer.android.com/training/wearables/get-started/debug-wifi)
@@ -91,7 +91,7 @@ Keep the Android companion-device association. If Gadgetbridge asks you to pair 
    adb -s WATCH_IP:CONNECTION_PORT install -r "watch.apk"
    ```
 
-7. When ADB reports `Success`, open the bridge from the watch's app list. If an update fails with `INSTALL_FAILED_UPDATE_INCOMPATIBLE`, use an APK signed with the same key as the installed copy. Switching to a differently signed APK requires uninstalling the old copy, which clears its app data.
+7. When ADB reports `Success`, open the bridge from the watch's app list. If the update returns `INSTALL_FAILED_UPDATE_INCOMPATIBLE`, check whether the APK uses the same signing key as the installed copy. Switching to a differently signed APK requires uninstalling the old copy, which clears its app data.
 
 For older watches with **Debug over Wi-Fi**, use the IP address and port displayed by the watch with `adb connect`, typically port `5555`, and accept the authorisation prompt. For a USB connection, use the device serial from `adb devices` in place of `WATCH_IP:CONNECTION_PORT`.
 
@@ -104,20 +104,20 @@ For older watches with **Debug over Wi-Fi**, use the IP address and port display
    adb -s WATCH_IP:CONNECTION_PORT shell dumpsys deviceidle whitelist +org.aaustralian.dieselbridge
    ```
 
-3. To open the incoming call screen from the background, grant **Display over other apps** if offered on the watch. On the tested TicWatch, it was enabled using the command below. The call notification remains available when the full-screen view cannot open.
+3. If your build supports opening the incoming call screen from the background, grant **Display over other apps** if the watch offers it in Settings. On the tested TicWatch, the command below granted it. The call notification is available when the full-screen view cannot open.
 
    ```sh
    adb -s WATCH_IP:CONNECTION_PORT shell appops set org.aaustralian.dieselbridge SYSTEM_ALERT_WINDOW allow
    ```
-4. **Optional on the TicWatch Pro 3 Ultra GPS.** If the watch disappears from Bluetooth scans after roughly 30 minutes disconnected in monochrome standby, use the commands below. This can happen when the phone is out of range or its Bluetooth is off. Save the original value first. Setting it to `0` disables the Wear OS power-saving rule that shut off Bluetooth on the tested watch.
+
+4. **Optional on the TicWatch Pro 3 Ultra GPS.** If the watch disappears from Bluetooth scans after roughly 30 minutes disconnected in monochrome standby, use the commands below. This can happen when the watch is out of range or Bluetooth is off on the phone. Save the original value first. Setting it to `0` disables the Wear OS power-saving rule that shut off Bluetooth on the tested watch.
 
    ```sh
    adb -s WATCH_IP:CONNECTION_PORT shell settings get global user_absent_radios_off_for_small_battery_enabled
    adb -s WATCH_IP:CONNECTION_PORT shell settings put global user_absent_radios_off_for_small_battery_enabled 0
    ```
 
-   To undo this change, restore the original value with `settings put`. If the original value was `null`, run `adb -s WATCH_IP:CONNECTION_PORT shell settings delete global user_absent_radios_off_for_small_battery_enabled`. The effect on battery life has yet to be measured.
-
+   To undo this change, restore the original value with `settings put`. If the original value was `null`, run `adb -s WATCH_IP:CONNECTION_PORT shell settings delete global user_absent_radios_off_for_small_battery_enabled`. The effect of this setting on battery life has yet to be measured.
 
 ### 6. Phone and Bluetooth pairing
 
@@ -132,4 +132,4 @@ If the TicWatch stops appearing in Bluetooth scans after a long period disconnec
 
 - **0.999** — Symbolic starting point for the fork, based on the upstream DieselBridge **1.0.4**.
 
-BridgeForTic inherits the [Apache-2.0 licence](LICENSE) from [DieselBridge](https://github.com/A-Australian/dieselbridge), a Wear OS backport of PixelBridge. See [third-party notices](THIRD-PARTY-NOTICES.md).
+BridgeForTic is licensed under [Apache-2.0](LICENSE). It is based on [DieselBridge](https://github.com/A-Australian/dieselbridge), a Wear OS backport of PixelBridge. See the [third-party notices](THIRD-PARTY-NOTICES.md).

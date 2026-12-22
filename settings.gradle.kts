@@ -20,7 +20,7 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "PixelBridge"
+rootProject.name = "BridgeForTic"
 
 // The Wear OS watch app: a standalone BLE-peripheral notification bridge.
 // The phone side is unmodified Gadgetbridge

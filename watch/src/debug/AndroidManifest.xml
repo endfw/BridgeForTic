@@ -3,10 +3,10 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <application>
         <receiver
-            android:name=".debug.DebugInjectReceiver"
+            android:name=".debug.NotificationInjectionReceiver"
             android:exported="true">
             <intent-filter>
-                <action android:name="org.aaustralian.dieselbridge.INJECT" />
+                <action android:name="${applicationId}.INJECT_NOTIFICATION" />
             </intent-filter>
         </receiver>
     </application>

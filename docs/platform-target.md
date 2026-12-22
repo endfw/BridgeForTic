@@ -1,6 +1,6 @@
-# Platform target — Google Pixel Watch (1st gen)
+# Platform reference — Google Pixel Watch (1st gen)
 
-> Sources are linked inline.
+This hardware reference comes from the upstream project. The BridgeForTic test setup is documented in the [README](../README.md).
 
 ## Hardware
 
@@ -29,8 +29,8 @@ Sources: [endoflife.date/pixel-watch](https://endoflife.date/pixel-watch),
 [9to5google Oct 2025 update](https://9to5google.com/2025/10/27/pixel-watch-october-update/),
 [Wear OS 7 excludes Gen-1](https://9to5google.com/2026/06/19/pixel-watch-wear-os-7-june-2026-update/).
 
-**SDK targets:** `compileSdk 36`, `targetSdk 35` (36 also fine; sideloading isn't gated by Play's
-target-SDK rule), `minSdk 30` (covers every Gen-1 firmware).
+**BridgeForTic build configuration:** `compileSdk 36`, `targetSdk 28`, `minSdk 28`.
+See [the watch module build file](../watch/build.gradle.kts).
 
 ## BLE peripheral capability
 
@@ -38,7 +38,7 @@ Android exposes both roles: **central** (`BluetoothLeScanner` + `connectGatt`) a
 (`BluetoothLeAdvertiser` + `BluetoothGattServer`, since API 21). Wear OS is full Android, so these
 classes are present — and on the Pixel Watch Gen-1 the **peripheral role works**: it advertises the
 NUS service and hosts a GATT server that a phone (Gadgetbridge) connects to. This is confirmed on real
-hardware and is the topology PixelBridge ships.
+hardware and is the connection topology used by the watch app.
 
 The app still validates the role defensively at startup:
 

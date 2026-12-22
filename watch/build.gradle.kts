@@ -8,13 +8,13 @@ plugins {
 }
 
 android {
-    namespace = "org.aaustralian.dieselbridge"
+    namespace = "io.github.endfw.bridgefortic"
     compileSdk = 36
 
     defaultConfig {
         applicationId = "io.github.endfw.bridgefortic"
-        minSdk = 28          // Wear OS 3 — covers every Pixel Watch Gen-1 firmware
-        targetSdk = 28         // Wear OS 5.1 (Android 15) — the Gen-1 terminal OS. 36 is also valid.
+        minSdk = 28          // Android 9 minimum for the watch APK.
+        targetSdk = 28       // Compatibility target for the current watch build.
         versionCode = 8
         versionName = "1.0.0"
 
@@ -48,7 +48,7 @@ android {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
-	lint {
+    lint {
         abortOnError = false
         checkReleaseBuilds = false
     }
@@ -96,7 +96,7 @@ dependencies {
 
     // --- Testing ---
     testImplementation(libs.junit)
-    testImplementation(libs.json) // real org.json for GbProtocol JVM unit tests
+    testImplementation(libs.json) // real org.json for BangleProtocol JVM unit tests
 
     androidTestImplementation(platform(libs.androidx.compose.bom))
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)

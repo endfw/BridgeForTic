@@ -1,4 +1,4 @@
-# PixelBridge task runner. Run `make` or `make help` for the target list.
+# BridgeForTic task runner. Run `make` or `make help` for the target list.
 # Override any variable on the CLI, e.g. `make install SERIAL=emulator-5554`.
 SHELL := bash
 .DEFAULT_GOAL := help
@@ -6,7 +6,8 @@ SHELL := bash
 # --- Config ---
 GRADLE       ?= ./gradlew
 MODULE       ?= :watch
-PKG          ?= net.farcaster.pixelbridge
+PKG          ?= io.github.endfw.bridgefortic
+NAMESPACE    ?= io.github.endfw.bridgefortic
 DEBUG_APK    ?= watch/build/outputs/apk/debug/watch-debug.apk
 ADB          ?= adb
 ANDROID_HOME ?= $(HOME)/Library/Android/sdk
@@ -63,21 +64,21 @@ install: build ## Install the debug APK to the connected device/emulator
 	$(ADB_T) install -r $(DEBUG_APK)
 
 run: install ## Install and launch the app
-	$(ADB_T) shell am start -n $(PKG)/.ui.MainActivity
+	$(ADB_T) shell am start -n $(PKG)/$(NAMESPACE).home.WatchHomeActivity
 
 uninstall: ## Uninstall the app
 	$(ADB_T) uninstall $(PKG)
 
 inject: ## Inject a test notification (TITLE=.. BODY=.. APP=.. ID=..); debug builds only
-	$(ADB_T) shell am broadcast -a $(PKG).INJECT -n $(PKG)/.debug.DebugInjectReceiver \
+	$(ADB_T) shell am broadcast -a $(PKG).INJECT_NOTIFICATION -n $(PKG)/$(NAMESPACE).debug.NotificationInjectionReceiver \
 		--es app "$(APP)" --es title "$(TITLE)" --es body "$(BODY)" --el id $(ID)
 
 dismiss: ## Dismiss an injected notification (ID=..)
-	$(ADB_T) shell am broadcast -a $(PKG).INJECT -n $(PKG)/.debug.DebugInjectReceiver --el del $(ID)
+	$(ADB_T) shell am broadcast -a $(PKG).INJECT_NOTIFICATION -n $(PKG)/$(NAMESPACE).debug.NotificationInjectionReceiver --el del $(ID)
 
 screenshot: ## Capture a screenshot to $(OUT)
-	$(ADB_T) shell screencap -p /sdcard/pb_shot.png
-	$(ADB_T) pull /sdcard/pb_shot.png $(OUT)
+	$(ADB_T) shell screencap -p /sdcard/watch_screenshot.png
+	$(ADB_T) pull /sdcard/watch_screenshot.png $(OUT)
 
 logcat: ## Tail the app's BLE + notification logs
 	$(ADB_T) logcat 'BleController:V' 'NusGattServer:V' 'NusAdvertiser:V' 'DebugInject:V' '*:S'
@@ -100,7 +101,7 @@ docs-check: ## Pre-release docs checklist
 
 tag: ## Create and push a git tag (VERSION=x.y.z)
 	@test -n "$(VERSION)" || { echo "VERSION required, e.g. make tag VERSION=0.1.1"; exit 1; }
-	git rev-parse -q --verify refs/tags/v$(VERSION) >/dev/null || git tag -a v$(VERSION) -m "PixelBridge v$(VERSION)"
+	git rev-parse -q --verify refs/tags/v$(VERSION) >/dev/null || git tag -a v$(VERSION) -m "BridgeForTic v$(VERSION)"
 	git push origin v$(VERSION)
 
 release: ## Cut a release: verify -> build -> tag -> push -> publish APK as a GitHub release (VERSION=x.y.z)
@@ -110,6 +111,6 @@ release: ## Cut a release: verify -> build -> tag -> push -> publish APK as a Gi
 	@grep -q 'versionName = "$(VERSION)"' watch/build.gradle.kts || { echo "ERROR: versionName in build.gradle.kts != $(VERSION)"; exit 1; }
 	@$(MAKE) --no-print-directory docs-check
 	$(GRADLE) $(MODULE):testDebugUnitTest $(MODULE):assembleDebug
-	git rev-parse -q --verify refs/tags/v$(VERSION) >/dev/null || git tag -a v$(VERSION) -m "PixelBridge v$(VERSION)"
+	git rev-parse -q --verify refs/tags/v$(VERSION) >/dev/null || git tag -a v$(VERSION) -m "BridgeForTic v$(VERSION)"
 	git push origin main --follow-tags
 	bash scripts/github-release.sh $(VERSION) $(DEBUG_APK)

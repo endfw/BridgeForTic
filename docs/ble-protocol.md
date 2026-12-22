@@ -2,7 +2,7 @@
 
 The watch is the **peripheral / GATT server**. The phone (Gadgetbridge, BLE central) writes to RX and
 subscribes to TX. The wire format is Gadgetbridge's **Bangle.js JSON-over-Nordic-UART** dialect, so an
-**unmodified Gadgetbridge** speaks it. Constants live in `watch/.../ble/BleUuids.kt` — **keep this doc
+**unmodified Gadgetbridge** speaks it. Constants live in `watch/src/main/java/io/github/endfw/bridgefortic/bluetooth/NusUuids.kt` — **keep this doc
 and that file in sync.**
 
 ## Transport: Nordic UART Service (NUS)
@@ -17,9 +17,8 @@ and that file in sync.**
 The phone enables TX notifications by writing `ENABLE_NOTIFICATION_VALUE` to the CCCD.
 
 **Advertising:** the watch advertises the NUS service UUID (primary packet) and a device name
-matching Gadgetbridge's Bangle.js coordinator regex **`Bangle\.js.*`** — we use
-**`Bangle.js PixelBridge`**, carried in the scan-response packet (a 128-bit UUID + a 21-char name
-won't both fit in one 31-byte advertisement).
+that matches Gadgetbridge's Bangle.js coordinator regex **`Bangle\.js.*`**. The advertiser
+adds the `Bangle.js` prefix to the watch adapter name if needed and includes the name in the scan response.
 
 ## Framing
 

@@ -1,20 +1,27 @@
 # Changelog
 
-All notable changes to PixelBridge. Loosely follows [Keep a Changelog](https://keepachangelog.com/);
-versions map to git tags and GitHub releases. I'll try to keep DieselBridge and PixelBridge changes seperate.
+Changes to BridgeForTic and its upstream history. Release entries correspond to Git tags.
 
-## DieselBridge
-## [1.0.1]
+## Unreleased
+
+- Use `io.github.endfw.bridgefortic` for the application ID, source namespace and test packages.
+- Organise watch code by function, and update the app components, ADB commands and release asset names.
+
+## 0.999
+
+Source baseline for the fork, based on upstream DieselBridge 1.0.4.
+
+## Upstream history
+
+### DieselBridge 1.0.1
 
 The first (true) release of DieselBridge! It mostly changed branding to DieselBridge, but mainly, it made it compatible with WearOS 2 (Android 9).
 
-## [1.0.2 & 3]
+### DieselBridge 1.0.2 and 1.0.3
 
 Now the app is signed with a **release** key instead of a debug key, so you'll have to uninstall DieselBridge for it to install this update. It changed some more of the branding, and now instead of the device showing up as "bandle.Js DieselBridge" it'll show up as "Bandle.js <Device name>". Also some other stuff, check commits.
 
-## PixelBridge
-
-## [1.0.0] — 2026-07-27
+### PixelBridge 1.0.0 (2026-07-27)
 
 First public release. A standalone Wear OS app for the 1st-gen Google Pixel Watch that displays and
 acts on Android phone notifications over a **direct BLE link**, driven by **unmodified Gadgetbridge** —

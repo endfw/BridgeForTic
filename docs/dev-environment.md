@@ -30,7 +30,7 @@ Then:
    - `platform-tools`, `emulator`
    - `platforms;android-36` and `platforms;android-35`
    - `build-tools;36.0.0`
-   - **`system-images;android-35;android-wear;arm64-v8a`** (Wear OS 5.1 emulator, the Gen-1 target)
+   - **`system-images;android-35;android-wear;arm64-v8a`** (Wear OS 5.1 emulator for UI checks)
    - optional: `system-images;android-30;android-wear;arm64-v8a` for min-version testing
    - Verify exact IDs: `sdkmanager --list | grep wear`
    > On Apple Silicon you **must** use the **`arm64-v8a`** Wear images (Wear OS 4+/API 33+ images are
@@ -52,14 +52,13 @@ Sources: [Android Studio releases](https://developer.android.com/studio/releases
 | | Version | Note |
 |--|--|--|
 | AGP | 9.0.1 | needs Gradle ≥ 9.1.0; **provides built-in Kotlin** (don't apply `kotlin.android`) |
-| Gradle | 9.1.0 | pinned in `gradle/wrapper/gradle-wrapper.properties`; embeds Kotlin 2.2.0 |
-| Kotlin | 2.2.0 (K2) | match Gradle's embedded Kotlin; Compose Compiler = the `kotlin.plugin.compose` plugin |
+| Gradle wrapper | 9.7.0-rc-2 | pinned in `gradle/wrapper/gradle-wrapper.properties` |
+| Kotlin | 2.2.0 (K2) | Compose compiler plugin version in the catalog |
 | JDK (build) | 21 | source/target compat = **17** (matches Gadgetbridge) |
 | Wear Compose | 1.6.2 | `androidx.wear.compose:compose-material3` (+ foundation, ui-tooling) |
 | Compose BOM | 2026.05.00 | ⚠️ bump to latest at first sync |
 
-> This exact set (AGP 9.0.1 / Gradle 9.1.0 / Kotlin 2.2.0 / compileSdk 36 / build-tools 36.0.0) builds
-> `watch-debug.apk`.
+> Use the repository wrapper and dependency catalog to build `watch-debug.apk`.
 
 ### gradlew troubleshooting
 
@@ -95,7 +94,7 @@ adb install -r watch/build/outputs/apk/debug/watch-debug.apk
 # or: ./gradlew :watch:installDebug
 ```
 On the watch, **grant** the Bluetooth permissions and, when prompted, **disable battery optimization**
-for PixelBridge.
+for BridgeForTic.
 
 ## Phone side — Gadgetbridge (unmodified)
 

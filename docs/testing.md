@@ -3,7 +3,7 @@
 ## Unit tests (JVM, no device)
 
 Pure-logic classes are covered under `watch/src/test/`:
-- `GbProtocolTest` — parse `GB({...})` / raw-JSON `notify` + `notify-`, unknown / `null` cases, and
+- `BangleProtocolTest` — parse `GB({...})` / raw-JSON `notify` + `notify-`, unknown / `null` cases, and
   encode actions (guards that REPLY text goes in **`msg`**, not `reply`).
 - `NotificationStoreTest` — newest-first, dedupe-by-id, remove, clear, 50-item cap.
 
@@ -15,7 +15,7 @@ Pure-logic classes are covered under `watch/src/test/`:
 
 ## Wear OS emulator
 
-The Pixel Watch Gen-1 runs Wear OS 5.1 (API 35); use a matching emulator.
+This example uses a Wear OS 5.1 (API 35) emulator for UI checks.
 
 ```
 export ANDROID_HOME="$HOME/Library/Android/sdk"; export ANDROID_SDK_ROOT="$ANDROID_HOME"
@@ -38,26 +38,26 @@ adb wait-for-device
 
 ## Simulate notifications (debug injector)
 
-Debug builds include `DebugInjectReceiver` (`src/debug`), which pushes a notification through the real
-pipeline (`NotificationRouter`) — no phone, Gadgetbridge, or BLE needed. Ideal for screenshots and
+Debug builds include `NotificationInjectionReceiver` (`src/debug`), which pushes a notification through the real
+pipeline (`IncomingMessageRouter`) — no phone, Gadgetbridge, or BLE needed. Ideal for screenshots and
 manual UI checks on the emulator.
 
 ```
 adb install -r watch/build/outputs/apk/debug/watch-debug.apk
-adb shell am start -n net.farcaster.pixelbridge/.ui.MainActivity
+adb shell am start -n io.github.endfw.bridgefortic/.home.WatchHomeActivity
 
 # inject a notification (convenience form)
-adb shell am broadcast -a net.farcaster.pixelbridge.INJECT \
-  -n net.farcaster.pixelbridge/.debug.DebugInjectReceiver \
+adb shell am broadcast -a io.github.endfw.bridgefortic.INJECT_NOTIFICATION \
+  -n io.github.endfw.bridgefortic/.debug.NotificationInjectionReceiver \
   --es app Signal --es title Alice --es body "Coffee?" --el id 42
 
 # dismiss it
-adb shell am broadcast -a net.farcaster.pixelbridge.INJECT \
-  -n net.farcaster.pixelbridge/.debug.DebugInjectReceiver --el del 42
+adb shell am broadcast -a io.github.endfw.bridgefortic.INJECT_NOTIFICATION \
+  -n io.github.endfw.bridgefortic/.debug.NotificationInjectionReceiver --el del 42
 
 # or inject a raw Bangle.js line
-adb shell am broadcast -a net.farcaster.pixelbridge.INJECT \
-  -n net.farcaster.pixelbridge/.debug.DebugInjectReceiver \
+adb shell am broadcast -a io.github.endfw.bridgefortic.INJECT_NOTIFICATION \
+  -n io.github.endfw.bridgefortic/.debug.NotificationInjectionReceiver \
   --es line 'GB({"t":"notify","id":7,"src":"X","title":"Hi","body":"yo"})'
 
 # screenshot
@@ -68,8 +68,8 @@ The receiver is compiled **only into debug builds** — never shipped in release
 
 ## Instrumented UI test (emulator or watch)
 
-`watch/src/androidTest/.../ui/NotificationsScreenTest` seeds a notification, renders
-`NotificationsScreen`, and asserts the title + **Dismiss** + **Reply** are displayed (guards the
+`watch/src/androidTest/.../home/WatchHomeScreenTest` seeds a notification, renders
+`WatchHomeScreen`, and asserts the title + **Dismiss** + **Reply** are displayed (guards the
 button-layout fix). With the emulator (or a real watch) connected:
 
 ```
@@ -78,5 +78,5 @@ button-layout fix). With the emulator (or a real watch) connected:
 
 ## Layout preview (no emulator)
 
-`NotificationCardPreview` in `NotificationsScreen.kt` renders a sample card in Android Studio's Compose
+`NotificationCardPreview` in `WatchHomeScreen.kt` renders a sample card in Android Studio's Compose
 preview — the fastest way to eyeball the card/button layout without building.

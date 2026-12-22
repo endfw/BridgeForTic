@@ -1,6 +1,6 @@
 # BridgeForTic
 
-BridgeForTic connects Gadgetbridge on an Android phone to a Wear OS watch over Bluetooth Low Energy (BLE) and forwards notifications and call events. This DieselBridge fork was tested on a **TicWatch Pro 3 Ultra GPS with Wear OS 3** paired with a OnePlus 7T. Other Wear OS watches may work if they support the BLE peripheral role and run Android 9 (API 28) or later.
+BridgeForTic connects Gadgetbridge on an Android phone to a Wear OS watch over Bluetooth Low Energy (BLE) and forwards notifications and call events. Development builds were tested on a **TicWatch Pro 3 Ultra GPS with Wear OS 3** paired with a OnePlus 7T. Other Wear OS watches may work if they support the BLE peripheral role and run Android 9 (API 28) or later.
 
 ## Features
 
@@ -101,13 +101,13 @@ For older watches with **Debug over Wi-Fi**, use the IP address and port display
 2. Allow the bridge to run in the background if it shows **Battery not exempt**. If the watch has no prompt for this, run the following against the watch while ADB is connected.
 
    ```sh
-   adb -s WATCH_IP:CONNECTION_PORT shell dumpsys deviceidle whitelist +org.aaustralian.dieselbridge
+   adb -s WATCH_IP:CONNECTION_PORT shell dumpsys deviceidle whitelist +io.github.endfw.bridgefortic
    ```
 
-3. If your build supports opening the incoming call screen from the background, grant **Display over other apps** if the watch offers it in Settings. On the tested TicWatch, the command below granted it. The call notification is available when the full-screen view cannot open.
+3. For development builds that declare `SYSTEM_ALERT_WINDOW` and open incoming calls from the background, grant **Display over other apps** in Settings or use the command below. The source baseline presents a call notification.
 
    ```sh
-   adb -s WATCH_IP:CONNECTION_PORT shell appops set org.aaustralian.dieselbridge SYSTEM_ALERT_WINDOW allow
+   adb -s WATCH_IP:CONNECTION_PORT shell appops set io.github.endfw.bridgefortic SYSTEM_ALERT_WINDOW allow
    ```
 
 4. **Optional on the TicWatch Pro 3 Ultra GPS.** If the watch disappears from Bluetooth scans after roughly 30 minutes disconnected in monochrome standby, use the commands below. This can happen when the watch is out of range or Bluetooth is off on the phone. Save the original value first. Setting it to `0` disables the Wear OS power-saving rule that shut off Bluetooth on the tested watch.
@@ -119,9 +119,11 @@ For older watches with **Debug over Wi-Fi**, use the IP address and port display
 
    To undo this change, restore the original value with `settings put`. If the original value was `null`, run `adb -s WATCH_IP:CONNECTION_PORT shell settings delete global user_absent_radios_off_for_small_battery_enabled`. The effect of this setting on battery life has yet to be measured.
 
+The app ID is `io.github.endfw.bridgefortic`. Android treats builds with a different app ID as separate apps. Grant permissions on the new installation.
+
 ### 6. Phone and Bluetooth pairing
 
-1. Keep the bridge open on the watch. In Gadgetbridge, tap **+** and select the entry beginning with **`Bangle.js`**, for example `Bangle.js TicWatchPro3Ult`. Confirm the Bluetooth code on both devices if prompted and accept the companion-device prompt. [Companion device pairing](https://gadgetbridge.org/basics/pairing/companion-device/)
+1. Keep the bridge open on the watch. In Gadgetbridge, tap **+** and select the entry beginning with **`Bangle.js`**, followed by the watch’s Bluetooth name. Confirm the Bluetooth code on both devices if prompted and accept the companion-device prompt. [Companion device pairing](https://gadgetbridge.org/basics/pairing/companion-device/)
 2. When Gadgetbridge shows the device as connected, the watch app should show the phone's name. If the watch is paired but remains disconnected, tap the paired **Bangle.js** watch in the phone's Bluetooth settings once, then reconnect from its Gadgetbridge card if needed.
 3. Check the [per-device settings](#after-pairing) before testing.
 4. Send a test message with the phone screen on, then try an incoming call with the watch asleep. Test reconnect by turning the phone's Bluetooth off and back on. Once setup is complete, you can turn off Wireless debugging on the watch.

@@ -1,5 +1,7 @@
 # BridgeForTic
 
+**Version 1.001** · Android app ID `io.github.endfw.bridgefortic`
+
 BridgeForTic connects Gadgetbridge on an Android phone to a Wear OS watch over Bluetooth Low Energy (BLE) and forwards notifications and call events. Development builds were tested on a **TicWatch Pro 3 Ultra GPS with Wear OS 3** paired with a OnePlus 7T. Other Wear OS watches may work if they support the BLE peripheral role and run Android 9 (API 28) or later.
 
 ## Features
@@ -123,7 +125,7 @@ The app ID is `io.github.endfw.bridgefortic`. Android treats builds with a diffe
 
 ### 6. Phone and Bluetooth pairing
 
-1. Keep the bridge open on the watch. In Gadgetbridge, tap **+** and select the entry beginning with **`Bangle.js`**, followed by the watch’s Bluetooth name. Confirm the Bluetooth code on both devices if prompted and accept the companion-device prompt. [Companion device pairing](https://gadgetbridge.org/basics/pairing/companion-device/)
+1. Keep the bridge open on the watch. In Gadgetbridge, tap **+** and select the entry beginning with **`Bangle.js`**, followed by the watch’s current Bluetooth name with spaces removed and shortened to fit. For example, `TicWatch Pro 3 Ultra GPS` appears as `Bangle.js TicWatchPro3Ult`. Confirm the Bluetooth code on both devices if prompted and accept the companion-device prompt. [Companion device pairing](https://gadgetbridge.org/basics/pairing/companion-device/)
 2. When Gadgetbridge shows the device as connected, the watch app should show the phone's name. If the watch is paired but remains disconnected, tap the paired **Bangle.js** watch in the phone's Bluetooth settings once, then reconnect from its Gadgetbridge card if needed.
 3. Check the [per-device settings](#after-pairing) before testing.
 4. Send a test message with the phone screen on, then try an incoming call with the watch asleep. Test reconnect by turning the phone's Bluetooth off and back on. Once setup is complete, you can turn off Wireless debugging on the watch.
@@ -132,6 +134,7 @@ If the TicWatch stops appearing in Bluetooth scans after a long period disconnec
 
 ## Version history
 
+- **1.001** — Shortens the BLE name so Gadgetbridge can find watches with long Bluetooth names. [Release notes and verification](versions/1.001/README.md)
 - **0.999** — Symbolic starting point for the fork, based on the upstream DieselBridge **1.0.4**.
 
 BridgeForTic is licensed under [Apache-2.0](LICENSE). It is based on [DieselBridge](https://github.com/A-Australian/dieselbridge), a Wear OS backport of PixelBridge. See the [third-party notices](THIRD-PARTY-NOTICES.md).

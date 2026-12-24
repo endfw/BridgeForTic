@@ -25,5 +25,10 @@ local.properties
 # Signing material — never commit
 *.jks
 *.keystore
+*.p12
+*.pfx
+*.pkcs12
+*.pk8
+*.key
 .watch_endpoint
 .encyrptedtxt

@@ -2,8 +2,11 @@
 
 Changes to BridgeForTic and its upstream history. Release entries correspond to Git tags.
 
-## Unreleased
+## 1.001
 
+- Remove spaces and limit the watch-name suffix to 15 Unicode code points and the full advertised name to 29 UTF-8 bytes.
+- Wait for Bluetooth to confirm the new adapter name before advertising it.
+- Prepare release APKs with Android Build Tools and publish them as draft pre-releases for testing.
 - Use `io.github.endfw.bridgefortic` for the application ID, source namespace and test packages.
 - Organise watch code by function, and update the app components, ADB commands and release asset names.
 

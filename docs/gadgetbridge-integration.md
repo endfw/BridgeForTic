@@ -12,7 +12,7 @@ UART Service and speaks the `GB({...})` JSON dialect.** So if our watch:
 
 1. hosts an **NUS GATT server** (`6E400001/2/3-…`), and
 2. advertises a name matching the Bangle.js coordinator regex **`Bangle\.js.*`** (the watch adapter name with
-   a `Bangle.js` prefix), and
+   spaces removed, at most 15 code points, prefixed with `Bangle.js `), and
 3. parses/emits the JSON message set ([ble-protocol.md](ble-protocol.md)),
 
 then **stock Gadgetbridge drives it** — configured as a *Bangle.js* device. **No new Gadgetbridge Java,

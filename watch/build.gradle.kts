@@ -15,8 +15,8 @@ android {
         applicationId = "io.github.endfw.bridgefortic"
         minSdk = 28          // Android 9 minimum for the watch APK.
         targetSdk = 28       // Compatibility target for the current watch build.
-        versionCode = 8
-        versionName = "1.0.0"
+        versionCode = 1001
+        versionName = "1.001"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 

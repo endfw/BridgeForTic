@@ -18,7 +18,10 @@ The phone enables TX notifications by writing `ENABLE_NOTIFICATION_VALUE` to the
 
 **Advertising:** the watch advertises the NUS service UUID (primary packet) and a device name
 that matches Gadgetbridge's Bangle.js coordinator regex **`Bangle\.js.*`**. The advertiser
-adds the `Bangle.js` prefix to the watch adapter name if needed and includes the name in the scan response.
+removes an existing `Bangle.js ` prefix and spaces from the current adapter name, keeps up to
+15 Unicode code points, and adds `Bangle.js ` back. The complete UTF-8 name is limited to 29 bytes
+so it fits in the scan response with the 2-byte field header. Advertising starts after the adapter
+reports the new name.
 
 ## Framing
 

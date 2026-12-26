@@ -104,13 +104,11 @@ tag: ## Create and push a git tag (VERSION=x.y.z)
 	git rev-parse -q --verify refs/tags/v$(VERSION) >/dev/null || git tag -a v$(VERSION) -m "BridgeForTic v$(VERSION)"
 	git push origin v$(VERSION)
 
-release: ## Cut a release: verify -> build -> tag -> push -> publish APK as a GitHub release (VERSION=x.y.z)
+release: ## Run local tests and push the release tag so GitHub Actions signs the APK (VERSION=1.001)
 	@test -n "$(VERSION)" || { echo "VERSION required, e.g. make release VERSION=0.1.1"; exit 1; }
 	@git diff --quiet || { echo "ERROR: working tree not clean — commit first"; exit 1; }
 	@test "$$(git rev-parse --abbrev-ref HEAD)" = "main" || { echo "ERROR: not on main"; exit 1; }
 	@grep -q 'versionName = "$(VERSION)"' watch/build.gradle.kts || { echo "ERROR: versionName in build.gradle.kts != $(VERSION)"; exit 1; }
 	@$(MAKE) --no-print-directory docs-check
-	$(GRADLE) $(MODULE):testDebugUnitTest $(MODULE):assembleDebug
-	git rev-parse -q --verify refs/tags/v$(VERSION) >/dev/null || git tag -a v$(VERSION) -m "BridgeForTic v$(VERSION)"
-	git push origin main --follow-tags
-	bash scripts/github-release.sh $(VERSION) $(DEBUG_APK)
+	$(GRADLE) $(MODULE):testDebugUnitTest
+	$(MAKE) --no-print-directory tag VERSION="$(VERSION)"
